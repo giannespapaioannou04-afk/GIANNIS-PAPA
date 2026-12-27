@@ -14,17 +14,18 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
+      - name: Prepare Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+
       - name: Extract project
-        run: unzip Study2027-source.zip
+        run: unzip -o Study2027-source.zip
 
       - name: Build APK
         run: gradle -p Study2027 :app:assembleDebug
@@ -33,4 +34,4 @@ jobs:
         with:
           name: Study2027-APK
           path: Study2027/app/build/outputs/apk/debug/app-debug.apk
-          
+          if-no-files-found: error
