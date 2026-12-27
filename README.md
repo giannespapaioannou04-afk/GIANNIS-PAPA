@@ -1,2 +1,2 @@
-# GIANNIS-PAPA
-Okay
+Study 2027 — Android widget source
+Open this folder in Android Studio on a computer. Install JDK 17 and Android SDK 35; use Gradle 8.9 (or generate a wrapper with gradle wrapper --gradle-version 8.9). Sync, then Build > Build APK(s). Transfer app/build/outputs/apk/debug/app-debug.apk to your phone and install, allowing installation from that source if prompted. Add Study 2027 from the home screen widget picker. Tap the title or dots to mark today's subjects. Data is stored locally. Dates are based on device time; only 2027 dates are accepted. No internet permission. Uninstalling clears data. Source only; not built or tested here.
